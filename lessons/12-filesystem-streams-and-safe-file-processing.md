@@ -55,7 +55,7 @@ while (!$file->eof()) {
 | สถานการณ์ | วิธี |
 |---|---|
 | Configuration file เล็ก | `file_get_contents()` |
-| Log/CSV ขนาดใหญ่ | `SplFileObject` หรือ stream loop |
+| Log/CSV ขนาดใหญ่ | plain-text: SplFileObject; CSV: stream + fgetcsv() (8.6) |
 | Binary file | `fread()` ตาม chunk |
 | Temporary transformation | `php://temp` |
 | Request body | `php://input` |

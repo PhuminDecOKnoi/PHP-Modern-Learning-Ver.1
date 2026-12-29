@@ -32,39 +32,39 @@ CSV ไม่มีมาตรฐานเดียวที่ทุกระ�
 - Null/empty semantics
 - Date/number format
 
-### อ่านด้วย SplFileObject
+### อ่าน CSV ด้วย stream functions (PHP 8.5–8.6)
 
 ```php
-$file = new SplFileObject($path, 'rb');
-$file->setFlags(
-    SplFileObject::READ_CSV
-    | SplFileObject::SKIP_EMPTY
-    | SplFileObject::DROP_NEW_LINE,
-);
-$file->setCsvControl(',', '"', '');
-
-$header = $file->fgetcsv();
-
-if (!is_array($header)) {
-    throw new RuntimeException('CSV header is missing.');
+$file = fopen($path, 'rb');
+if ($file === false) {
+    throw new RuntimeException('CSV open failed.');
 }
 
-foreach ($file as $rowNumber => $row) {
-    if (!is_array($row) || $row === [null]) {
-        continue;
+try {
+    // ระบุ escape="" ชัดเจน ใช้ได้ทั้ง PHP 8.5 และ 8.6
+    $header = fgetcsv($file, null, ',', '"', '');
+    if ($header === false || $header === [null]) {
+        throw new RuntimeException('CSV header is missing.');
     }
-
-    if (count($row) !== count($header)) {
-        reportRowError($rowNumber + 1, 'Column count mismatch.');
-        continue;
+    $rowNumber = 1;
+    while (($row = fgetcsv($file, null, ',', '"', '')) !== false) {
+        $rowNumber++;
+        if ($row === [null]) { continue; }
+        if (count($row) !== count($header)) {
+            reportRowError($rowNumber, 'Column count mismatch.');
+            continue;
+        }
+        processRecord(array_combine($header, $row), $rowNumber);
     }
-
-    $record = array_combine($header, $row);
-    processRecord($record, $rowNumber + 1);
+    if (!feof($file)) {
+        throw new RuntimeException('CSV read failed.');
+    }
+} finally {
+    fclose($file);
 }
 ```
 
-> ใน PHP 8.4 การพึ่ง default escape parameter ของ CSV ถูก deprecate ควรกำหนด escape เป็น string ว่างอย่างชัดเจนเมื่อใช้รูปแบบมาตรฐาน
+ตั้งแต่ PHP 8.6 เมธอด CSV ของ SplFileObject ได้แก่ fgetcsv(), fputcsv(), setCsvControl(), getCsvControl() ถูก deprecate; ใช้ฟังก์ชัน fgetcsv()/fputcsv() บน resource แทน. SplFileObject ยังเหมาะกับ plain-text/NDJSON. PHP 8.4+ ต้องระบุ escape parameter ชัดเจน. ตรวจ header uniqueness, BOM, encoding, record-size limits และ domain validation ก่อนนำเข้า. ตัวอย่างจริงดู [CsvRecordReader](../src/IO/CsvRecordReader.php).
 
 ---
 
@@ -382,7 +382,8 @@ Input Acquisition
 
 ## References
 
-- SplFileObject CSV — https://www.php.net/manual/en/splfileobject.fgetcsv.php
+- Stream CSV — https://www.php.net/manual/en/function.fgetcsv.php
+- PHP 8.6 deprecations — https://www.php.net/manual/en/migration86.deprecated.php
 - PHP JSON — https://www.php.net/manual/en/book.json.php
 - PHP XMLReader — https://www.php.net/manual/en/book.xmlreader.php
 - PHP XMLWriter — https://www.php.net/manual/en/book.xmlwriter.php

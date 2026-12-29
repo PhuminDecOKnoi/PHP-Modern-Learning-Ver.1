@@ -254,7 +254,8 @@ Migration strategy:
 3. รัน tests บน 8.5 ก่อน; เพิ่ม E_ALL และแก้ deprecations (return ใน finally, nullable __debugInfo, constructor return value)
 4. ตรวจ trim() ที่เพิ่ม form feed ในค่า default: กำหนด charlist เดิมหากระบบต้องรักษาพฤติกรรมเดิม; ห้ามเปลี่ยน password โดย trim
 5. ตรวจ magic properties (__isset / __get), by-reference foreach, invalid flags ที่กลายเป็น ValueError; อย่าดักทุก exception แล้วคืน success
-6. แยก `examples/php86/` เพราะ parser 8.5 ไม่เข้าใจ syntax 8.6 แม้ล้อม if
-7. รัน matrix, ทดสอบ workload, migration แบบ expand/contract, canary แล้วเทียบ error rate และ p95 latency; rollback runtime/application โดยไม่ย้อน schema ที่สูญเสียข้อมูล
+6. เปลี่ยน SplFileObject CSV methods เป็น fgetcsv()/fputcsv() บน stream พร้อม explicit escape; ลบการตรวจ array_combine === false ที่ PHP 8 เปลี่ยนเป็น ValueError
+7. แยก `examples/php86/` เพราะ parser 8.5 ไม่เข้าใจ syntax 8.6 แม้ล้อม if
+8. รัน matrix, ทดสอบ workload, migration แบบ expand/contract, canary แล้วเทียบ error rate และ p95 latency; rollback runtime/application โดยไม่ย้อน schema ที่สูญเสียข้อมูล
 
 เกณฑ์ go/no-go: ทุก CI gate ผ่าน, regression เท่ากันตาม contract, dependency audit ผ่าน, restore ทดสอบแล้ว และผู้รับผิดชอบอนุมัติ. ดู [บท 27](lessons/27-migration-compatibility.md), [PHP migration 8.6](https://www.php.net/manual/en/migration86.php).

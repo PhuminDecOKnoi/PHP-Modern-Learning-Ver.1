@@ -434,7 +434,7 @@ tests/IO/CsvRecordReaderTest.php
 
 ตัวอย่างนี้แสดง:
 
-- การอ่าน CSV แบบ streaming ด้วย `SplFileObject`
+- การอ่าน CSV แบบ streaming ด้วย `fgetcsv()` บน stream (หลีกเลี่ยง CSV methods ของ SplFileObject ที่ deprecated ใน 8.6)
 - Header mapping
 - Duplicate header validation
 - Column-count validation

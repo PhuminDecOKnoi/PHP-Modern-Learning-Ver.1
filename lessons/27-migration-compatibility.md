@@ -17,6 +17,7 @@
 | ชื่อ class constant namespace deprecated | เปลี่ยนเป็น NAMESPACE_NAME |
 | magic __isset materialization เปลี่ยนพฤติกรรม ??/empty | เพิ่ม regression test ให้ domain object |
 | invalid array_filter mode/pathinfo flags เป็น ValueError | validate flags และทดสอบ failure |
+| SplFileObject CSV methods deprecated | ใช้ fgetcsv()/fputcsv() บน stream พร้อม explicit escape |
 | partial application เป็น syntax ใหม่ | แยกไฟล์ 8.6-only; runtime if ไม่ป้องกัน parse error |
 
 ใช้ `composer why-not php 8.6.1`, `composer audit`, `composer check-platform-reqs`. ตรวจ PHP extensions, INI และ service dependencies; อย่าข้าม platform requirement. เริ่มจาก baseline tests ที่ผ่านบนรุ่นเดิม; ทดสอบ database snapshot และ backup restore; deploy แบบ canary พร้อม error budget. Regression code และ schema migration ต้องแยก rollback strategy เพราะย้อน schema อาจทำข้อมูลสูญหาย.

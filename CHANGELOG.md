@@ -24,6 +24,7 @@ Release candidate prepared 2026-12-29; publish only after quality gates.
 
 ### Changed
 - Course minimum PHP 8.5, primary PHP 8.6; PHPUnit ^13.5 and PHPStan ^2.3.6.
+- Migrated deprecated SplFileObject CSV methods to stream functions; fixed array_combine dead branch.
 - Updated canonical lessons 00–19; preserved filenames, MIT license and legacy root lessons.
 - CI targets PHP 8.5 and 8.6; skips 8.6-only syntax on 8.5 intentionally, not entire tests.
 - CI checks runnable code, not every illustrative Markdown snippet; service integration remains separate.
