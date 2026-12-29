@@ -16,7 +16,9 @@ jobs:
       matrix:
         php: ['8.5', '8.6']
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
@@ -27,6 +29,13 @@ jobs:
         run: composer validate --strict
       - name: Install development dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Capture resolved dependencies
+        if: matrix.php == '8.5'
+        uses: actions/upload-artifact@v4
+        with:
+          name: composer-lock-php85
+          path: composer.lock
+          retention-days: 7
       - name: Check platform and dependencies
         run: |
           composer check-platform-reqs

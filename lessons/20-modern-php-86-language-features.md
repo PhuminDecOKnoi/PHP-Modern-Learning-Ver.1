@@ -38,13 +38,23 @@ final class ReportLimits
 $limits = new ReportLimits();
 // ค่า input ผ่าน type validation แล้ว จึงจำกัดช่วงด้วย clamp
 $rows = clamp(150, 1, $limits->maxRows);
-$names = ['B', 'A'];
-$direction = SortDirection::Ascending;
-// enum นี้ยังไม่ถูกยอมรับโดย sort functions โดยตรง
-match ($direction) {
-    SortDirection::Ascending => sort($names),
-    SortDirection::Descending => rsort($names),
-};
+/**
+ * @param list<string> $names
+ * @return list<string>
+ */
+function orderedNames(array $names, SortDirection $direction): array
+{
+    // enum นี้ยังไม่ถูกยอมรับโดย sort functions โดยตรง
+    match ($direction) {
+        SortDirection::Ascending => sort($names),
+        SortDirection::Descending => rsort($names),
+    };
+    return $names;
+}
+$names = orderedNames(['B', 'A'], SortDirection::Ascending);
+if (orderedNames(['B', 'A'], SortDirection::Descending) !== ['B', 'A']) {
+    throw new RuntimeException('Descending sort failed.');
+}
 if ($rows !== 100 || $names !== ['A', 'B']) {
     throw new RuntimeException('Unexpected report limits.');
 }

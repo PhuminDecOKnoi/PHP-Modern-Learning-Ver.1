@@ -120,3 +120,5 @@ composer require --dev phpunit/phpunit:^13.5
 ## 10. Static analysis & evidence
 
 PHPStan ^2.3.6 มีการรองรับ PHP 8.6; ตั้ง core เป็น PHP 8.5 และแยก config 8.6. ใช้ PHPUnit 13.5, Composer 2, minimum-stability stable; ตรวจ composer audit และ CI จริงก่อน release. แหล่งตรวจ [PHP downloads](https://www.php.net/downloads.php), [PHP migration](https://www.php.net/manual/en/migration86.php), [PHPStan releases](https://github.com/phpstan/phpstan/releases), [PHPUnit releases](https://github.com/sebastianbergmann/phpunit/releases).
+
+CI dependency resolution ณ 29 ธ.ค. 2026: PHPUnit 13.5.7, PHPStan 2.4.1, Composer 2.11.4; constraints อนุญาต stable updates ภายในช่วงที่กำหนดและต้องผ่าน audit/matrix.

@@ -71,7 +71,7 @@ function requestJson(string $url, array $headers = []): array
             JSON_THROW_ON_ERROR,
         );
     } finally {
-        curl_close($handle);
+        unset($handle); // CurlHandle ถูกทำลายเมื่อไม่มี references; curl_close deprecated ใน 8.5
     }
 }
 ```
