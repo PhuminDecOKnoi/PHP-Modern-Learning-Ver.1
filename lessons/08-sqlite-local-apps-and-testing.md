@@ -1,5 +1,7 @@
 # 08 — SQLite for Local Applications and Testing
 
+> **2027 Edition:** PHP 8.5–8.6 · ตรวจสอบ baseline 29 ธันวาคม 2026 · ตัวอย่างที่พึ่งบริการเสริมต้องติดตั้งและทดสอบแยก
+
 ## บทนำ
 
 SQLite เป็น relational database ที่เก็บข้อมูลหลักไว้ในไฟล์เดียวและทำงานแบบ embedded โดยไม่ต้องติดตั้ง database server แยก เหมาะกับงานที่ต้องการ deployment ง่าย มีขนาดเล็ก หรือทำงานแบบ local-first เช่น CLI tools, desktop utilities, prototypes, test environments และ edge applications
@@ -366,3 +368,12 @@ PRAGMA foreign_key_check;
 - SQLite Foreign Keys — https://www.sqlite.org/foreignkeys.html
 - SQLite WAL — https://www.sqlite.org/wal.html
 - PHP Manual: PDO SQLite — https://www.php.net/manual/en/ref.pdo-sqlite.php
+
+
+## Professional review 2027 — SQLite
+
+เปิด foreign_keys ทุก connection; WAL ไม่เหมาะกับทุก network filesystem; ทดสอบ concurrent writers บน file DB แยกจาก in-memory unit test
+
+**Lab / regression:** ทดสอบ foreign key violation และ rollback ในไฟล์ชั่วคราว
+
+**ต่อยอด:** [บท 29](./29-enterprise-capstone.md) · [Version policy](../docs/version-policy.md) · [PHP 8.6 migration](https://www.php.net/manual/en/migration86.php)

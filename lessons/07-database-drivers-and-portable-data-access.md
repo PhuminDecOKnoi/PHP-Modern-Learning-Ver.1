@@ -1,5 +1,7 @@
 # 07 — Database Drivers and Portable Data Access
 
+> **2027 Edition:** PHP 8.5–8.6 · ตรวจสอบ baseline 29 ธันวาคม 2026 · ตัวอย่างที่พึ่งบริการเสริมต้องติดตั้งและทดสอบแยก
+
 ## บทนำ
 
 การใช้ PDO ไม่ได้ทำให้ SQL ทุกฐานข้อมูลเหมือนกันทั้งหมด แต่ทำให้ **รูปแบบการเชื่อมต่อ การเตรียมคำสั่ง การส่ง parameter และการจัดการ transaction มี API ที่สม่ำเสมอขึ้น** ผู้พัฒนาระดับมืออาชีพจึงต้องแยกให้ออกระหว่าง:
@@ -382,3 +384,12 @@ SQLite in-memory test มีประโยชน์ แต่ไม่สาม
 - PostgreSQL Documentation — https://www.postgresql.org/docs/current/
 - SQLite Documentation — https://www.sqlite.org/docs.html
 - MySQL Documentation — https://dev.mysql.com/doc/
+
+
+## Professional review 2027 — Driver contract
+
+แยก PDO driver options ออกจาก repository; contract tests ต้องรันบน engine จริง ไม่ถือ SQLite แทน MySQL/PostgreSQL ทั้งหมด
+
+**Lab / regression:** เทียบ NULL, decimal, transaction error และ affected row semantics
+
+**ต่อยอด:** [บท 29](./29-enterprise-capstone.md) · [Version policy](../docs/version-policy.md) · [PHP 8.6 migration](https://www.php.net/manual/en/migration86.php)

@@ -1,16 +1,16 @@
-# PHP Modern Learning — PHP 8.4–8.5 Application Engineering Edition
+# PHP Modern Learning — Professional Application Engineering Edition 2027
 
-[![PHP](https://img.shields.io/badge/PHP-8.4%20%7C%208.5-777BB4?logo=php&logoColor=white)](https://www.php.net/)
-[![PHPUnit](https://img.shields.io/badge/PHPUnit-13-3C9CD7)](https://phpunit.de/)
+[![PHP](https://img.shields.io/badge/PHP-8.5%20%7C%208.6-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+[![PHPUnit](https://img.shields.io/badge/PHPUnit-13.5-3C9CD7)](https://phpunit.de/)
 [![Composer](https://img.shields.io/badge/Composer-2.x-885630?logo=composer&logoColor=white)](https://getcomposer.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![PHP CI](https://github.com/PhuminDecOKnoi/PHP-Modern-Learning-Ver.1/actions/workflows/php-ci.yml/badge.svg)](https://github.com/PhuminDecOKnoi/PHP-Modern-Learning-Ver.1/actions/workflows/php-ci.yml)
 
 หลักสูตร PHP แบบ **professional, intensive และ production-oriented** สำหรับผู้เรียน นักพัฒนา และผู้สอนที่ต้องการพัฒนาจากพื้นฐานภาษาไปสู่การออกแบบระบบจริงอย่างเป็นระบบ
 
-เนื้อหาครอบคลุม **Modern PHP, Database Engineering, Filesystem and Streams, Structured Data, HTTP and Network Programming, Security, Internationalization, Queue, Observability และ Storage Architecture** พร้อมตัวอย่างโค้ดที่รันได้จริง แบบฝึกคิดเชิงสถาปัตยกรรม และ GitHub Actions ที่ตรวจสอบบน PHP 8.4 และ PHP 8.5
+เนื้อหาครอบคลุม **Modern PHP, Database Engineering, Filesystem and Streams, Structured Data, HTTP and Network Programming, Security, Internationalization, Queue, Observability และ Storage Architecture** พร้อมตัวอย่างโค้ดที่รันได้จริง แบบฝึกคิดเชิงสถาปัตยกรรม และ GitHub Actions ที่ตรวจสอบบน PHP 8.5 และ PHP 8.6
 
-> **Course baseline:** ใช้ PHP 8.5 เป็นเวอร์ชันหลัก รองรับ PHP 8.4 เป็นขั้นต่ำ และใช้ PHP 8.6 pre-release เพื่อศึกษาการเปลี่ยนแปลงเท่านั้น ไม่ใช้เป็น production baseline
+> **Course baseline (ตรวจสอบ 29 ธันวาคม 2026):** PHP 8.6.1 (Primary), PHP 8.5.14 (Minimum branch; ใช้ patch ล่าสุดเสมอ) • PHPUnit 13.5 • PHPStan 2.3.6+ • 30 บท (00–29) • PHP 8.4 เป็นสาย migration เท่านั้น
 
 ---
 
@@ -41,7 +41,7 @@ Repository นี้พัฒนาจากชุดบทเรียน PHP �
 
 ### เป้าหมายหลัก
 
-- ปูพื้นฐาน PHP 8.4–8.5 ให้ถูกต้องและทันสมัย
+- ปูพื้นฐาน PHP 8.5–8.6 ให้ถูกต้องและทันสมัย
 - เชื่อมจาก syntax ไปสู่ OOP, Composer, API และ application architecture
 - แยก business logic, data access และ infrastructure อย่างชัดเจน
 - อธิบาย trade-offs และ failure modes ไม่ใช่เพียงวิธีเรียก function
@@ -64,7 +64,7 @@ Repository นี้พัฒนาจากชุดบทเรียน PHP �
 เมื่อเรียนครบ ผู้เรียนควรสามารถ:
 
 1. สร้างโปรเจกต์ PHP แบบ modern ด้วย Composer และ PSR-4
-2. ใช้ฟีเจอร์ PHP 8.4–8.5 อย่างเหมาะสมและตรวจ compatibility ได้
+2. ใช้ฟีเจอร์ PHP 8.5–8.6 อย่างเหมาะสมและตรวจ compatibility ได้
 3. ออกแบบ data access ด้วย PDO, Repository Pattern และ transaction boundary
 4. เลือกใช้ MySQL, SQLite, PostgreSQL, MongoDB และ Redis/Valkey ตามลักษณะงาน
 5. ประมวลผลไฟล์และข้อมูลขนาดใหญ่แบบ streaming
@@ -82,7 +82,7 @@ Repository นี้พัฒนาจากชุดบทเรียน PHP �
 
 | Domain | Technologies and Concepts |
 |---|---|
-| Language | PHP 8.4, PHP 8.5, strict types, typed properties, enums, attributes, property hooks |
+| Language | PHP 8.5, PHP 8.6, strict types, typed properties, enums, attributes, property hooks |
 | Dependency Management | Composer 2, PSR-4 autoloading, platform requirements |
 | Relational Database | PDO, MySQL, SQLite, PostgreSQL, transactions, migrations, indexing |
 | Document Database | MongoDB, BSON, document modeling, aggregation, indexing |
@@ -107,10 +107,11 @@ Repository นี้พัฒนาจากชุดบทเรียน PHP �
 
 | Component | Course Baseline | หมายเหตุ |
 |---|---:|---|
-| PHP | `8.5` | Primary teaching version |
-| Minimum PHP | `8.4` | Minimum supported version |
-| PHP Preview | `8.6 alpha/beta` | Preview and compatibility study only |
-| PHPUnit | `13.x` | Automated testing |
+| PHP | `8.6` | Primary teaching version |
+| Minimum PHP | `8.5` | Minimum supported version |
+| Legacy PHP | `8.4` | Migration only |
+| PHPUnit | `^13.5` | Automated testing |
+| PHPStan | `^2.3.6` | Static analysis (level 6, core PHP 8.5) |
 | Composer | `2.x` | Dependency management and PSR-4 autoload |
 | MySQL | `8.0+` | Core relational database example |
 | PostgreSQL | Current supported release | Advanced SQL and concurrency module |
@@ -128,7 +129,7 @@ Repository นี้พัฒนาจากชุดบทเรียน PHP �
 
 | บท | บทเรียน | Learning Outcome |
 |---:|---|---|
-| 00 | [PHP 8.4–8.5 Course Baseline](lessons/00-php-8-4-8-5-course-baseline.md) | จัดการ version และ environment governance |
+| 00 | [PHP 8.5–8.6 Course Baseline](lessons/00-php-8-4-8-5-course-baseline.md) | จัดการ version และ environment governance |
 | 01 | [Modern Project Setup](lessons/01-modern-project-setup.md) | สร้างโปรเจกต์ด้วย Composer, PSR-4 และโครงสร้างมาตรฐาน |
 | 02 | [PHP 8.4 and 8.5 Features](lessons/02-php-8-4-and-8-5-features.md) | ใช้ language features รุ่นใหม่และประเมิน compatibility |
 | 03 | [Secure PDO and MySQL](lessons/03-secure-pdo-and-mysql.md) | ใช้ prepared statements, transactions และ connection configuration |
@@ -171,6 +172,21 @@ Repository นี้พัฒนาจากชุดบทเรียน PHP �
 
 ---
 
+## Module F — Professional Application Engineering 2027
+
+| บท | บทเรียน | Learning Outcome |
+|---:|---|---|
+| 20 | [Modern PHP 8.6 Language Features](lessons/20-modern-php-86-language-features.md) | ใช้ readonly defaults, clamp(), SortDirection |
+| 21 | [Advanced Functional Programming](lessons/21-functional-programming.md) | สร้าง composable functions และ partial application |
+| 22 | [Duration, Timeout and Performance Engineering](lessons/22-duration-timeout-performance.md) | แยก elapsed time จาก calendar time; bounded deadlines |
+| 23 | [Scalable Network I/O and Polling](lessons/23-network-io-polling.md) | non-blocking I/O และ readiness polling |
+| 24 | [Advanced Streams and Exception Handling](lessons/24-stream-errors.md) | structured stream failures และ cleanup |
+| 25 | [PHP Runtime, OPcache and Performance](lessons/25-runtime-opcache-performance.md) | profile ก่อน optimize, benchmark และ deploy |
+| 26 | [Asynchronous PHP](lessons/26-asynchronous-php.md) | Fibers, ReactPHP, AMPHP; cancellation และ backpressure |
+| 27 | [PHP 8.6 Migration and Compatibility](lessons/27-migration-compatibility.md) | deprecation, regression และ compatibility boundaries |
+| 28 | [Static Analysis with PHPStan](lessons/28-static-analysis.md) | type narrowing, PHPDoc และ quality gates |
+| 29 | [Enterprise Architecture and Capstone](lessons/29-enterprise-capstone.md) | layered architecture, SQLite/PDO, authorization และ audit |
+
 ## How Each Lesson Is Designed
 
 แต่ละบทถูกออกแบบให้ตอบคำถามระดับมืออาชีพ ไม่ใช่เพียงสาธิต syntax
@@ -200,11 +216,11 @@ composer --version
 ค่าที่คาดหวัง:
 
 ```text
-PHP 8.4.x หรือ PHP 8.5.x
+PHP 8.5.x หรือ PHP 8.6.x
 Composer 2.x
 ```
 
-Core PHP extensions:
+Core PHP extensions (development tests require pdo_sqlite):
 
 ```text
 ext-json
@@ -274,7 +290,7 @@ composer test
 lessons/00-php-8-4-8-5-course-baseline.md
 ```
 
-แล้วเรียนตามลำดับบท 00–19
+แล้วเรียนตามลำดับบท 00–29
 
 ---
 
@@ -283,7 +299,7 @@ lessons/00-php-8-4-8-5-course-baseline.md
 ### Profile 1 — Core Learner
 
 ```text
-PHP 8.4 หรือ 8.5
+PHP 8.5 หรือ 8.6
 Composer 2
 ext-json
 ext-pdo
@@ -354,18 +370,26 @@ PHP-Modern-Learning-Ver.1/
 │   ├── 00-php-8-4-8-5-course-baseline.md
 │   ├── 01-modern-project-setup.md
 │   ├── ...
-│   └── 19-storage-architecture-and-object-storage.md
+│   └── 29-enterprise-capstone.md
+├── examples/
+│   ├── core/
+│   └── php86/
+├── scripts/
 ├── src/
+│   ├── Engineering/
 │   ├── IO/
 │   │   └── CsvRecordReader.php
 │   └── Support/
 │       └── Email.php
 ├── tests/
+│   ├── Engineering/
 │   ├── IO/
 │   │   └── CsvRecordReaderTest.php
 │   └── Support/
 │       └── EmailTest.php
 ├── composer.json
+├── phpstan.neon
+├── phpstan-86.neon
 ├── phpunit.xml
 ├── MIGRATION.md
 ├── CHANGELOG.md
@@ -373,11 +397,16 @@ PHP-Modern-Learning-Ver.1/
 └── README.md
 ```
 
-บทเรียนเดิมที่อยู่ root repository ยังคงเก็บไว้เพื่อรักษาประวัติและลิงก์เดิม ส่วน `lessons/` เป็น **canonical curriculum** สำหรับหลักสูตรปัจจุบัน
+บทเรียนเดิมที่อยู่ root repository เป็น historical references (ไม่ใช่ current version policy) ยังคงเก็บไว้เพื่อรักษาประวัติและลิงก์เดิม ส่วน `lessons/` เป็น **canonical curriculum** สำหรับหลักสูตรปัจจุบัน
 
 ---
 
 ## Executable Examples
+
+- บท 20–29 มี CLI labs (บท 20 เป็น 8.6-only) ใน [examples/](examples/) โดยไม่ใช้ข้อมูลจริงหรือเปิด network สู่ภายนอก
+- รัน `composer examples` สำหรับ core และ labs เฉพาะ PHP 8.6 เมื่อ runtime รองรับ
+- บท 29 เป็น capstone ขนาดเล็กแบบ SQLite in-memory พร้อม automated tests ไม่ใช่ production HR system
+- Markdown snippets เป็นตัวอย่างประกอบการสอน (บางตัวต้องติดตั้ง service/extension เพิ่ม) ไม่ใช่ทั้งหมดที่รันใน CI
 
 ### Email Value Object
 
@@ -455,17 +484,21 @@ declare(strict_types=1);
 ```bash
 composer lint
 composer test
+composer analyse
 composer check
 ```
 
 GitHub Actions ตรวจสอบ:
 
-| Quality Gate | PHP 8.4 | PHP 8.5 |
+| Quality Gate (required, ไม่ใช่รายงานผล) | PHP 8.5 | PHP 8.6 |
 |---|:---:|:---:|
-| Composer validation | ✅ | ✅ |
-| Dependency installation | ✅ | ✅ |
-| PHP syntax lint | ✅ | ✅ |
-| PHPUnit 13 tests | ✅ | ✅ |
+| Composer validation | Required | Required |
+| Dependency installation | Required | Required |
+| PHP syntax lint | Core | Core + 8.6 labs |
+| PHPUnit 13.5 tests | Required | Required |
+| PHPStan level 6 | Core | Core + 8.6 labs |
+| Executable labs | Core | Core + 8.6 labs |
+| Composer security audit | Required | Required |
 
 Optional services ควรมี integration-test workflow แยก เช่น PostgreSQL, MongoDB หรือ Redis containers เพื่อไม่ทำให้ core CI ซับซ้อนเกินจำเป็น
 
@@ -510,11 +543,13 @@ Optional services ควรมี integration-test workflow แยก เช่�
 - ให้ผู้เรียนทำ mini project ที่มี database, import/export, API, queue และ logging
 - ใช้ CI result เป็นส่วนหนึ่งของเกณฑ์ประเมิน
 
+- ใช้บท 20–29 เป็น advanced engineering track
+
 ### Suggested Capstone
 
-สร้างระบบ **Employee Compliance Data Hub** ที่ประกอบด้วย:
+ขยายจาก [capstone บท 29](lessons/29-enterprise-capstone.md) เป็นระบบ **Employee Compliance Data Hub** ที่ประกอบด้วย:
 
-- PHP 8.5 และ Composer
+- PHP 8.5–8.6 และ Composer
 - REST API
 - MySQL หรือ PostgreSQL
 - CSV import แบบ streaming
@@ -579,3 +614,9 @@ GitHub: [`PhuminDecOKnoi`](https://github.com/PhuminDecOKnoi)
 ---
 
 > **Learn the language. Design for failure. Build securely. Test continuously. Operate professionally.**
+
+
+### 2027 version audit
+
+- [PHP downloads](https://www.php.net/downloads.php) · [PHP 8.6 migration](https://www.php.net/manual/en/migration86.php) · [PHP 8.6 release](https://www.php.net/releases/8.6/en.php)
+- [PHPUnit releases](https://github.com/sebastianbergmann/phpunit/releases) · [PHPStan releases](https://github.com/phpstan/phpstan/releases)

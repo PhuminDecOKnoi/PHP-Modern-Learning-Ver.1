@@ -64,7 +64,7 @@
 ### Profile 1 — Core Learner
 
 ```text
-PHP 8.4/8.5
+PHP 8.5/8.6
 Composer 2
 ext-json
 ext-pdo
@@ -124,7 +124,7 @@ Object storage or emulator
 
 ## Support Policy
 
-1. Core examples ต้องผ่าน PHP 8.4 และ 8.5
+1. Core examples ต้องผ่าน PHP 8.5 และ 8.6
 2. Optional service examples ต้องระบุ dependency และไม่ทำให้ core CI ล้มเหลว
 3. Version-specific feature ต้องติดป้ายกำกับชัดเจน
 4. External service integrations ควรมี container-based CI แยกจาก core tests
@@ -155,3 +155,16 @@ Object storage or emulator
 - Composer — https://getcomposer.org/doc/
 - PHP-FIG — https://www.php-fig.org/psr/
 - PHPUnit — https://phpunit.de/documentation.html
+
+## 2027 advanced track
+
+| Lesson | Core runtime | Additional requirement |
+|---|---|---|
+| 20–21 | 8.5 compatible closures | PHP 8.6 for partial application, clamp and enum labs |
+| 22 | hrtime, injected clock | Time\Duration on 8.6 |
+| 23 | stream_select | Io\Poll on 8.6 (Linux socket pair lab) |
+| 24 | standard streams | StreamErrorMode and StreamException on 8.6 |
+| 25 | CLI benchmark | FPM/OPcache optional production environment |
+| 26 | Fiber | optional ReactPHP/AMPHP, install separately |
+| 27–28 | Composer, PHPUnit 13.5, PHPStan 2.3.6+ | distinct 8.6 analysis config |
+| 29 | PDO SQLite in-memory | pdo_sqlite required in dev; MySQL/PostgreSQL integration separate |

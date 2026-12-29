@@ -1,5 +1,7 @@
 # 13 — CSV, JSON, XML and ZIP Processing
 
+> **2027 Edition:** PHP 8.5–8.6 · ตรวจสอบ baseline 29 ธันวาคม 2026 · ตัวอย่างที่พึ่งบริการเสริมต้องติดตั้งและทดสอบแยก
+
 ## บทนำ
 
 การแลกเปลี่ยนข้อมูลระหว่างระบบไม่ได้มีรูปแบบเดียว CSV เหมาะกับข้อมูลตาราง, JSON เหมาะกับ API และ object structure, XML เหมาะกับมาตรฐานเอกสาร/ระบบเดิม และ ZIP เหมาะกับการรวมหลายไฟล์หรือบีบอัดข้อมูล ผู้พัฒนาต้องเลือก parser, memory strategy, validation และ security controls ให้ตรงกับชนิดข้อมูล
@@ -385,3 +387,12 @@ Input Acquisition
 - PHP XMLReader — https://www.php.net/manual/en/book.xmlreader.php
 - PHP XMLWriter — https://www.php.net/manual/en/book.xmlwriter.php
 - PHP ZipArchive — https://www.php.net/manual/en/class.ziparchive.php
+
+
+## Professional review 2027 — Data parsing
+
+CSV header ที่เป็นตัวเลขอาจกลายเป็น integer key ใน PHP; reject หาก domain ต้องการชื่อ string; อย่าเปิด XML external entities หรือ extract ZIP ทั้งก้อนโดยไม่ตรวจ limits
+
+**Lab / regression:** ทดสอบ duplicate headers, invalid UTF-8, archive traversal และ CSV formula cells
+
+**ต่อยอด:** [บท 24](./24-stream-errors.md) · [Version policy](../docs/version-policy.md) · [PHP 8.6 migration](https://www.php.net/manual/en/migration86.php)

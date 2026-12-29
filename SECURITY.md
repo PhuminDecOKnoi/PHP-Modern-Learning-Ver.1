@@ -34,6 +34,13 @@ Contributors should verify that changes:
 - keep Composer dependencies and GitHub Actions under review;
 - include tests for security-sensitive behavior where practical.
 
+## 2027 release gates
+
+- PHP 8.5/8.6 stable patch releases only; review upstream support windows.
+- Composer dependency audit and platform checks are required before release.
+- Local socket labs do not expose a public listener; capstone uses synthetic SQLite data.
+- Authorization must come from authenticated server context, not request fields; never log raw credentials or confidential audit records.
+
 ## Educational Use
 
 Examples are designed for learning and may require additional hardening before production deployment. Users remain responsible for threat modeling, legal compliance, privacy controls, infrastructure security, monitoring, backup, and incident response in their own environments.

@@ -1,5 +1,7 @@
 # 09 — PostgreSQL: Advanced SQL, JSONB and Concurrency
 
+> **2027 Edition:** PHP 8.5–8.6 · ตรวจสอบ baseline 29 ธันวาคม 2026 · ตัวอย่างที่พึ่งบริการเสริมต้องติดตั้งและทดสอบแยก
+
 ## บทนำ
 
 PostgreSQL เป็น relational database ที่เด่นด้าน data integrity, advanced SQL, transaction isolation, extensible data types, JSONB, full-text search และ query planning เหมาะกับระบบที่มี business rules ซับซ้อน ต้องการ constraint ที่เข้มแข็ง หรือมี query เชิงวิเคราะห์มากกว่าการ CRUD ทั่วไป
@@ -436,3 +438,12 @@ CREATE TABLE corrective_actions (
 - JSON Types — https://www.postgresql.org/docs/current/datatype-json.html
 - Full-Text Search — https://www.postgresql.org/docs/current/textsearch.html
 - PHP Manual: PDO PostgreSQL — https://www.php.net/manual/en/ref.pdo-pgsql.php
+
+
+## Professional review 2027 — Concurrency
+
+retry เฉพาะ transient SQLSTATE เช่น 40001; transaction ต้อง replay ได้ทั้งก้อนและไม่ทำ external side effect ก่อน commit
+
+**Lab / regression:** สร้างสอง connections แล้วทดสอบ stale version conflict
+
+**ต่อยอด:** [บท 22](./22-duration-timeout-performance.md) · [Version policy](../docs/version-policy.md) · [PHP 8.6 migration](https://www.php.net/manual/en/migration86.php)

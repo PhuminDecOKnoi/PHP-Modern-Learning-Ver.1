@@ -38,12 +38,13 @@ Contributions may include:
 Run the checks supported by the repository before submitting:
 
 ```bash
-composer validate
+composer validate --strict
 composer install
-composer test
+composer audit
+composer check
 ```
 
-Where available, also run syntax checks, static analysis, coding-style checks, and relevant integration tests.
+Core syntax, testing, static analysis and executable labs are mandatory on PHP 8.5 and 8.6. Run the 8.6-specific PHPStan config on 8.6; external service integration tests are separate. Never merge if the current PR commit does not pass both CI matrix jobs.
 
 ## Documentation Standards
 

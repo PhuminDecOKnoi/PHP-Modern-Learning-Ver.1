@@ -1,5 +1,7 @@
 # 15 — Network Streams and Socket Programming
 
+> **2027 Edition:** PHP 8.5–8.6 · ตรวจสอบ baseline 29 ธันวาคม 2026 · ตัวอย่างที่พึ่งบริการเสริมต้องติดตั้งและทดสอบแยก
+
 ## บทนำ
 
 HTTP client ครอบคลุมงาน integration ส่วนใหญ่ แต่บางระบบต้องสื่อสารผ่าน TCP, UDP, Unix domain socket หรือ protocol ภายในองค์กร การเขียน socket code ต้องเข้าใจ framing, timeout, partial read/write, blocking mode, connection lifecycle และ TLS หากมอง socket เหมือน file ธรรมดาโดยไม่เข้าใจ network behavior จะเกิด bug ที่ตรวจยากและระบบค้างได้
@@ -385,3 +387,12 @@ Controls:
 - stream_socket_client — https://www.php.net/manual/en/function.stream-socket-client.php
 - stream_socket_server — https://www.php.net/manual/en/function.stream-socket-server.php
 - PHP Sockets Extension — https://www.php.net/manual/en/book.sockets.php
+
+
+## Professional review 2027 — Readiness
+
+ใช้ stream_select สำหรับ 8.5 หรือ Io\Poll\Context สำหรับ 8.6; readiness ไม่รับประกัน full frame; อย่าลืม timeout และ partial reads
+
+**Lab / regression:** ทดสอบ local socket pair แบบไม่มี data และมี data
+
+**ต่อยอด:** [บท 23](./23-network-io-polling.md) · [Version policy](../docs/version-policy.md) · [PHP 8.6 migration](https://www.php.net/manual/en/migration86.php)

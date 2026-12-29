@@ -9,9 +9,24 @@ The format follows the principles of [Keep a Changelog](https://keepachangelog.c
 ### Planned
 
 - Add container-based integration tests for PostgreSQL, Redis and MongoDB
-- Add static analysis and coding-style automation
-- Add architecture capstone project integrating modules 07–19
+- Add coding-style automation (PHPStan is included in 3.0.0)
+- Extend the SQLite capstone into service-backed MVC/API integration
 - Review legacy root lessons and add canonical cross-links
+
+## [3.0.0] — Professional Application Engineering Edition 2027
+
+Release candidate prepared 2026-12-29; publish only after quality gates.
+
+### Added
+- Lessons 20–29, isolated PHP 8.6 feature labs, core executable labs and regression tests.
+- PHPStan core and 8.6 configurations, dependency security audit, SQLite capstone.
+- Version audit and migration guidance for active stable releases.
+
+### Changed
+- Course minimum PHP 8.5, primary PHP 8.6; PHPUnit ^13.5 and PHPStan ^2.3.6.
+- Updated canonical lessons 00–19; preserved filenames, MIT license and legacy root lessons.
+- CI targets PHP 8.5 and 8.6; skips 8.6-only syntax on 8.5 intentionally, not entire tests.
+- CI checks runnable code, not every illustrative Markdown snippet; service integration remains separate.
 
 ## [2026.08 — PHP Application Engineering Phase 2]
 

@@ -1,5 +1,7 @@
 # 12 — Filesystem, Streams and Safe File Processing
 
+> **2027 Edition:** PHP 8.5–8.6 · ตรวจสอบ baseline 29 ธันวาคม 2026 · ตัวอย่างที่พึ่งบริการเสริมต้องติดตั้งและทดสอบแยก
+
 ## บทนำ
 
 งาน PHP จำนวนมากเกี่ยวข้องกับไฟล์ เช่น import ข้อมูลพนักงาน, export รายงาน, รับเอกสารแนบ, อ่าน log, สร้าง temporary file และส่งข้อมูลไป object storage หากออกแบบไม่ดีอาจเกิด memory exhaustion, path traversal, race condition, permission leakage หรือข้อมูลเสียหายจากการเขียนไฟล์ไม่สมบูรณ์
@@ -375,3 +377,12 @@ UploadController
 - PHP Stream Wrappers — https://www.php.net/manual/en/wrappers.php
 - SplFileObject — https://www.php.net/manual/en/class.splfileobject.php
 - PHP File Upload Security — https://www.php.net/manual/en/features.file-upload.php
+
+
+## Professional review 2027 — Stream safety
+
+PHP 8.6 รองรับ stream context error_mode เฉพาะ operation; 8.5 ต้องตรวจ false; จำกัด size, wrapper และ ownership ก่อน open
+
+**Lab / regression:** ทดสอบ missing file, partial write และ cleanup เมื่อ exception
+
+**ต่อยอด:** [บท 24](./24-stream-errors.md) · [Version policy](../docs/version-policy.md) · [PHP 8.6 migration](https://www.php.net/manual/en/migration86.php)

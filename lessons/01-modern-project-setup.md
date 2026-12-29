@@ -1,5 +1,7 @@
 # 01 — Modern PHP Project Setup
 
+> **2027 Edition:** PHP 8.5–8.6 · ตรวจสอบ baseline 29 ธันวาคม 2026 · ตัวอย่างที่พึ่งบริการเสริมต้องติดตั้งและทดสอบแยก
+
 ## บทนำ
 
 บทนี้สอนการเริ่มโปรเจกต์ PHP แบบ modern โดยใช้ Composer, PSR-4 autoloading, `src/`, `tests/` และ public entry point แทนการวางทุกอย่างไว้ในไฟล์เดียว
@@ -54,10 +56,10 @@ composer init
   "name": "demo/my-php-app",
   "type": "project",
   "require": {
-    "php": ">=8.4 <8.6"
+    "php": "~8.5.0 || ~8.6.0"
   },
   "require-dev": {
-    "phpunit/phpunit": "^13.2"
+    "phpunit/phpunit": "^13.5"
   },
   "autoload": {
     "psr-4": {
@@ -245,3 +247,12 @@ Modern project setup ทำให้โปรเจกต์คาดการ�
 - https://getcomposer.org/doc/
 - https://www.php-fig.org/psr/psr-4/
 - https://www.php-fig.org/psr/psr-12/
+
+
+## Professional review 2027 — Dependency governance
+
+สร้าง lockfile ผ่าน composer update บน minimum runtime แล้ว commit สำหรับ application deployment; composer install ใช้ lockfile ไม่เรียก update ใน production; ห้าม --ignore-platform-reqs
+
+**Lab / regression:** ทดลอง composer why-not php 8.6.1 และตรวจ PSR-4 case sensitivity
+
+**ต่อยอด:** [บท 28](./28-static-analysis.md) · [Version policy](../docs/version-policy.md) · [PHP 8.6 migration](https://www.php.net/manual/en/migration86.php)

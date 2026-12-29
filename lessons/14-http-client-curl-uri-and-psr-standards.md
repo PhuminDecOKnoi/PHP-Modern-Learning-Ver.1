@@ -1,5 +1,7 @@
 # 14 — HTTP Client, cURL, URI and PSR Standards
 
+> **2027 Edition:** PHP 8.5–8.6 · ตรวจสอบ baseline 29 ธันวาคม 2026 · ตัวอย่างที่พึ่งบริการเสริมต้องติดตั้งและทดสอบแยก
+
 ## บทนำ
 
 ระบบ PHP สมัยใหม่ไม่ได้ทำหน้าที่เป็น API server อย่างเดียว แต่ต้องเรียกบริการภายนอก เช่น identity provider, payroll service, document service, payment gateway และ AI API การเรียก HTTP แบบมืออาชีพต้องควบคุม timeout, TLS, retry, redirect, authentication, observability และ SSRF ไม่ใช่เพียงเรียก `file_get_contents()` กับ URL
@@ -357,3 +359,12 @@ Log fields:
 - PSR-7 — https://www.php-fig.org/psr/psr-7/
 - PSR-17 — https://www.php-fig.org/psr/psr-17/
 - PSR-18 — https://www.php-fig.org/psr/psr-18/
+
+
+## Professional review 2027 — HTTP budgets
+
+ใช้ timeout budget รวมทุก retry; validate DNS/IP ทุก redirect, ปิด redirect default; ไม่ disable TLS verification; จำกัด body size
+
+**Lab / regression:** จำลอง timeout, 429 Retry-After และ redirect ไป private address
+
+**ต่อยอด:** [บท 22](./22-duration-timeout-performance.md) · [Version policy](../docs/version-policy.md) · [PHP 8.6 migration](https://www.php.net/manual/en/migration86.php)

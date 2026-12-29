@@ -1,5 +1,7 @@
 # 17 — Queue, Workers and Background Jobs
 
+> **2027 Edition:** PHP 8.5–8.6 · ตรวจสอบ baseline 29 ธันวาคม 2026 · ตัวอย่างที่พึ่งบริการเสริมต้องติดตั้งและทดสอบแยก
+
 ## บทนำ
 
 งานบางประเภทไม่ควรทำภายใน HTTP request เช่นส่งอีเมล สร้างรายงานขนาดใหญ่ import ไฟล์ sync API และประมวลผลเอกสาร การย้ายงานไป queue ช่วยลด response time และแยกภาระงาน แต่เพิ่มความซับซ้อนด้าน delivery guarantee, retry, duplicate processing, ordering, visibility timeout และ operational monitoring
@@ -376,3 +378,12 @@ Log:
 - PHP CLI — https://www.php.net/manual/en/features.commandline.php
 - PHP PCNTL — https://www.php.net/manual/en/book.pcntl.php
 - Enterprise Integration Patterns — https://www.enterpriseintegrationpatterns.com/
+
+
+## Professional review 2027 — Worker lifecycle
+
+กำหนด deadline, max attempts, stable idempotency key และ shutdown drain; ack หลัง commit; ไม่ log payload ที่มี PII
+
+**Lab / regression:** จำลอง duplicate delivery และ broker disconnect
+
+**ต่อยอด:** [บท 26](./26-asynchronous-php.md) · [Version policy](../docs/version-policy.md) · [PHP 8.6 migration](https://www.php.net/manual/en/migration86.php)

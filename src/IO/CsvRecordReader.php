@@ -42,7 +42,7 @@ final readonly class CsvRecordReader
     }
 
     /**
-     * @return Generator<int, array<string, string|null>>
+     * @return Generator<int, array<int|string, string|null>>
      */
     public function records(string $path): Generator
     {

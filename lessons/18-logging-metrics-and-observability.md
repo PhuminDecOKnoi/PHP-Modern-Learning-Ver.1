@@ -1,5 +1,7 @@
 # 18 — Logging, Metrics and Observability
 
+> **2027 Edition:** PHP 8.5–8.6 · ตรวจสอบ baseline 29 ธันวาคม 2026 · ตัวอย่างที่พึ่งบริการเสริมต้องติดตั้งและทดสอบแยก
+
 ## บทนำ
 
 ระบบที่ “รันได้” ยังไม่ถือว่า production-ready หากทีมไม่สามารถตอบได้ว่าเกิดอะไรขึ้น ผู้ใช้รายใดได้รับผลกระทบ ปัญหาเริ่มเมื่อใด และควรแก้ที่จุดไหน Observability เกิดจากการออกแบบ logs, metrics และ traces ให้เชื่อมโยงกัน ไม่ใช่การเพิ่ม `error_log()` หลังระบบมีปัญหา
@@ -403,3 +405,12 @@ Readiness ไม่ควรล้มเพียงเพราะ optional dep
 - PSR-3 Logger Interface — https://www.php-fig.org/psr/psr-3/
 - PHP Error Handling — https://www.php.net/manual/en/book.errorfunc.php
 - OpenTelemetry PHP — https://opentelemetry.io/docs/languages/php/
+
+
+## Professional review 2027 — Operational evidence
+
+ใช้ monotonic hrtime คำนวณ duration; ไม่ใช้ high-cardinality label เช่น user ID; log redacted correlation ID และ auditable events แยกกัน
+
+**Lab / regression:** วัด p95 latency ด้วยหลาย samples และตรวจ log ไม่มี secret
+
+**ต่อยอด:** [บท 25](./25-runtime-opcache-performance.md) · [Version policy](../docs/version-policy.md) · [PHP 8.6 migration](https://www.php.net/manual/en/migration86.php)

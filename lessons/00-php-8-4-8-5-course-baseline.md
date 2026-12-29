@@ -1,4 +1,6 @@
-# 00 — PHP 8.4–8.5 Course Baseline
+# 00 — PHP 8.5–8.6 Course Baseline
+
+> **2027 Edition:** PHP 8.5–8.6 · ตรวจสอบ baseline 29 ธันวาคม 2026 · ตัวอย่างที่พึ่งบริการเสริมต้องติดตั้งและทดสอบแยก
 
 ## บทนำ
 
@@ -7,9 +9,10 @@
 หลักสูตรรุ่นนี้ใช้:
 
 ```text
-Primary: PHP 8.5
-Minimum: PHP 8.4
-Testing: PHPUnit 13
+Primary: PHP 8.6
+Minimum: PHP 8.5
+Testing: PHPUnit 13.5+
+Static analysis: PHPStan 2.3.6+
 Dependency manager: Composer 2
 Database examples: PDO + MySQL 8.0+
 ```
@@ -33,7 +36,7 @@ php -v
 ตัวอย่างผลลัพธ์:
 
 ```text
-PHP 8.5.x (cli)
+PHP 8.6.x (cli)
 ```
 
 ตรวจ extension:
@@ -64,23 +67,23 @@ composer --version
 
 ## 3. Semantic Versioning แบบเข้าใจง่าย
 
-ตัวอย่าง `8.5.8`:
+ตัวอย่าง `8.6.1`:
 
 | ส่วน | ความหมาย |
 |---|---|
 | `8` | Major version |
-| `5` | Minor version |
-| `8` | Patch release |
+| `6` | Minor version |
+| `1` | Patch release |
 
-การเรียนสามารถอ้างอิง PHP 8.5 แต่ production ควรใช้ patch release ล่าสุดของ branch 8.5 เสมอ
+การเรียนสามารถอ้างอิง PHP 8.6 แต่ production ควรใช้ patch release ล่าสุดของ branch ที่เลือก เสมอ
 
 ## 4. Stable กับ Preview
 
 รุ่น alpha, beta และ RC มีไว้ทดสอบ compatibility และแจ้ง bug ไม่ควรใช้กับระบบ production
 
 ```text
-เหมาะสำหรับ production: PHP 8.4.x, PHP 8.5.x รุ่น stable
-ใช้ทดลองเท่านั้น: PHP 8.6.0 Alpha/Beta/RC
+เหมาะสำหรับหลักสูตร: PHP 8.5.x และ PHP 8.6.x รุ่น stable
+PHP 8.4: migration เท่านั้น; pre-release ของรุ่นอนาคตไม่ใช่ production baseline
 ```
 
 ## 5. Composer Constraint
@@ -90,15 +93,14 @@ composer --version
 ```json
 {
   "require": {
-    "php": ">=8.4 <8.6"
+    "php": "~8.5.0 || ~8.6.0"
   }
 }
 ```
 
 ความหมาย:
 
-- `>=8.4` ต้องใช้ PHP 8.4 ขึ้นไป
-- `<8.6` ยังไม่รับรอง PHP 8.6 จนกว่าจะ stable และผ่านการทดสอบหลักสูตร
+- `~8.5.0 || ~8.6.0` รับเฉพาะ patch releases ในสอง minor branches; ไม่รับ 8.7 โดยอัตโนมัติ
 
 ตรวจ compatibility:
 
@@ -145,12 +147,12 @@ Production ต้อง log รายละเอียดภายใน แต
 
 ## 8. Checklist ก่อนเริ่ม
 
-- [ ] `php -v` แสดง PHP 8.4 หรือ 8.5
+- [ ] `php -v` แสดง PHP 8.5 หรือ 8.6
 - [ ] `composer --version` แสดง Composer 2
 - [ ] มี `json`, `pdo` และ `pdo_mysql` สำหรับบทฐานข้อมูล
 - [ ] รัน `composer install` สำเร็จ
 - [ ] รัน `composer validate --strict` สำเร็จ
-- [ ] เข้าใจว่า PHP 8.6 preview ไม่ใช่ production baseline
+- [ ] แยกโค้ดเฉพาะ PHP 8.6 ออกจาก PHP 8.5 ได้
 
 ## สรุป
 
@@ -162,3 +164,12 @@ Version baseline ไม่ใช่เพียงข้อมูลประก
 - https://www.php.net/supported-versions.php
 - https://getcomposer.org/doc/
 - https://phpunit.de/supported-versions.html
+
+
+## Professional review 2027 — Runtime matrix
+
+ตรวจ php -v และ composer check-platform-reqs ทั้ง CLI/FPM; 8.6-only แยกไฟล์ ไม่ใช้ if guard ครอบ syntax ใหม่
+
+**Lab / regression:** ทดลองเปลี่ยน runtime 8.5 → 8.6 แล้วรัน composer check
+
+**ต่อยอด:** [บท 20](./20-modern-php-86-language-features.md) · [Version policy](../docs/version-policy.md) · [PHP 8.6 migration](https://www.php.net/manual/en/migration86.php)

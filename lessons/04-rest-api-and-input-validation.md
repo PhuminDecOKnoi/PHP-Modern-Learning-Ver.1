@@ -1,5 +1,7 @@
 # 04 — REST API and Input Validation
 
+> **2027 Edition:** PHP 8.5–8.6 · ตรวจสอบ baseline 29 ธันวาคม 2026 · ตัวอย่างที่พึ่งบริการเสริมต้องติดตั้งและทดสอบแยก
+
 ## บทนำ
 
 บทนี้สอนการสร้าง REST API ด้วย PHP แบบไม่พึ่ง framework เพื่อให้เข้าใจ request, routing, JSON, status codes, validation และ error boundaries ก่อนต่อยอดไปใช้ Laravel, Symfony หรือ Slim
@@ -288,3 +290,12 @@ if (in_array($origin, $allowedOrigins, true)) {
 - https://www.php.net/manual/en/json.constants.php
 - https://www.rfc-editor.org/rfc/rfc9110
 - https://cheatsheetseries.owasp.org/
+
+
+## Professional review 2027 — API contracts
+
+จำกัด request size ที่ reverse proxy และ application; JSON object ต้องตรวจ schema และ unknown fields; 401 ต่างจาก 403
+
+**Lab / regression:** ทดสอบ malformed JSON, oversized payload, content-type และ forbidden role
+
+**ต่อยอด:** [บท 29](./29-enterprise-capstone.md) · [Version policy](../docs/version-policy.md) · [PHP 8.6 migration](https://www.php.net/manual/en/migration86.php)

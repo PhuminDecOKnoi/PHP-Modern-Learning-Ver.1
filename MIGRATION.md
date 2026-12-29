@@ -1,10 +1,10 @@
-# Migration Guide — PHP 8.4–8.5 Course Edition
+# Migration Guide — PHP 8.5–8.6 Course Edition
 
 เอกสารนี้ใช้สำหรับตรวจบทเรียนหรือโปรเจกต์ PHP รุ่นเดิมก่อนย้ายมาใช้ baseline ของ repository
 
 ```text
-Minimum PHP: 8.4
-Primary PHP: 8.5
+Minimum PHP: 8.5
+Primary PHP: 8.6
 Testing: PHPUnit 13
 ```
 
@@ -33,10 +33,10 @@ composer outdated --direct
 ```json
 {
   "require": {
-    "php": ">=8.4 <8.6"
+    "php": "~8.5.0 || ~8.6.0"
   },
   "require-dev": {
-    "phpunit/phpunit": "^13.2"
+    "phpunit/phpunit": "^13.5"
   }
 }
 ```
@@ -86,7 +86,7 @@ function findUser(?string $email = null): void
 - non-canonical casts เช่น `(integer)` หรือ `(boolean)`
 - nullable values ที่ส่งไปยัง internal functions โดยไม่ตั้งใจ
 - dynamic properties ใน class ที่ไม่ได้ออกแบบรองรับ
-- library versions ที่ไม่รองรับ PHP 8.4 หรือ 8.5
+- library versions ที่ไม่รองรับ PHP 8.5 หรือ 8.6
 
 รัน application และ tests ด้วย:
 
@@ -184,7 +184,7 @@ PHPUnit 13 ต้องใช้ PHP 8.4 ขึ้นไป
 ติดตั้ง:
 
 ```bash
-composer require --dev phpunit/phpunit:^13.2
+composer require --dev phpunit/phpunit:^13.5
 ```
 
 Migration strategy:
@@ -193,9 +193,9 @@ Migration strategy:
 2. แก้ deprecation warnings ของรุ่นเดิม
 3. อัปเกรดทีละ major เมื่อโปรเจกต์เก่ามาก
 4. แยก stub และ mock ตามเจตนา
-5. รัน CI บน PHP 8.4 และ 8.5
+5. รัน CI บน PHP 8.5 และ 8.6
 
-## 9. ฟีเจอร์ PHP 8.5
+## 9. ฟีเจอร์ PHP 8.5 (ประวัติจาก baseline เก่า)
 
 ฟีเจอร์ เช่น Pipe Operator และ Clone With ทำให้ไฟล์ parse ไม่ผ่านบน PHP 8.4
 
@@ -218,7 +218,7 @@ Migration strategy:
 
 ## 11. Verification Matrix
 
-| Check | PHP 8.4 | PHP 8.5 |
+| Check | PHP 8.5 | PHP 8.6 |
 |---|:---:|:---:|
 | Composer install | ☐ | ☐ |
 | Syntax lint | ☐ | ☐ |
@@ -245,3 +245,16 @@ Migration strategy:
 - https://www.php.net/manual/en/migration85.php
 - https://getcomposer.org/doc/
 - https://phpunit.de/announcements/phpunit-13.html
+
+
+## 13. 2027 migration: 8.5 → 8.6
+
+1. เริ่ม branch migration จาก main; snapshot database และทดสอบ restore ก่อนเปลี่ยน runtime
+2. ตรวจ `composer why-not php 8.6.1`, `composer audit`, `composer check-platform-reqs`; ตรวจ extension/FPM CLI ต่างกันหรือไม่
+3. รัน tests บน 8.5 ก่อน; เพิ่ม E_ALL และแก้ deprecations (return ใน finally, nullable __debugInfo, constructor return value)
+4. ตรวจ trim() ที่เพิ่ม form feed ในค่า default: กำหนด charlist เดิมหากระบบต้องรักษาพฤติกรรมเดิม; ห้ามเปลี่ยน password โดย trim
+5. ตรวจ magic properties (__isset / __get), by-reference foreach, invalid flags ที่กลายเป็น ValueError; อย่าดักทุก exception แล้วคืน success
+6. แยก `examples/php86/` เพราะ parser 8.5 ไม่เข้าใจ syntax 8.6 แม้ล้อม if
+7. รัน matrix, ทดสอบ workload, migration แบบ expand/contract, canary แล้วเทียบ error rate และ p95 latency; rollback runtime/application โดยไม่ย้อน schema ที่สูญเสียข้อมูล
+
+เกณฑ์ go/no-go: ทุก CI gate ผ่าน, regression เท่ากันตาม contract, dependency audit ผ่าน, restore ทดสอบแล้ว และผู้รับผิดชอบอนุมัติ. ดู [บท 27](lessons/27-migration-compatibility.md), [PHP migration 8.6](https://www.php.net/manual/en/migration86.php).

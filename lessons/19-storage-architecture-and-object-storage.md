@@ -1,5 +1,7 @@
 # 19 — Storage Architecture and Object Storage
 
+> **2027 Edition:** PHP 8.5–8.6 · ตรวจสอบ baseline 29 ธันวาคม 2026 · ตัวอย่างที่พึ่งบริการเสริมต้องติดตั้งและทดสอบแยก
+
 ## บทนำ
 
 คำว่า “เก็บไฟล์” มีหลายความหมาย ตั้งแต่ local disk, shared filesystem, database BLOB, object storage ไปจนถึง archive tier การเลือก storage ผิดประเภททำให้เกิดปัญหา scalability, backup, security, retention และ deployment ผู้พัฒนาจึงต้องแยก **file metadata**, **binary content**, **source of truth**, **temporary data** และ **delivery channel** ออกจากกัน
@@ -369,3 +371,12 @@ Binary และ metadata ต้อง restore ให้สัมพันธ์
 - AWS S3 Design Patterns — https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html
 - Google Cloud Storage Documentation — https://cloud.google.com/storage/docs
 - Azure Blob Storage Documentation — https://learn.microsoft.com/azure/storage/blobs/
+
+
+## Professional review 2027 — Object storage
+
+กำหนด key โดยระบบ ไม่ใช้ชื่อไฟล์จาก user; checksum ไม่ใช่ authorization; presigned URLs อายุสั้น และตรวจ tenant ก่อนออก URL
+
+**Lab / regression:** จำลอง upload interrupted และ orphan cleanup โดยไม่ลบ object ที่ยังถูกอ้างอิง
+
+**ต่อยอด:** [บท 29](./29-enterprise-capstone.md) · [Version policy](../docs/version-policy.md) · [PHP 8.6 migration](https://www.php.net/manual/en/migration86.php)
