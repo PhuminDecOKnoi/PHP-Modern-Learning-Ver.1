@@ -20,6 +20,7 @@ Release candidate prepared 2026-12-29; publish only after quality gates.
 ### Added
 - Lessons 20–29, isolated PHP 8.6 feature labs, core executable labs and regression tests.
 - PHPStan core and 8.6 configurations, dependency security audit, SQLite capstone.
+- Composer lockfile resolved on PHP 8.5 in GitHub Actions, validated on both supported runtimes.
 - Version audit and migration guidance for active stable releases.
 
 ### Changed
