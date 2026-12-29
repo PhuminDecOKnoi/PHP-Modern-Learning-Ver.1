@@ -1,5 +1,7 @@
 # 10 — MongoDB and Professional Document Data Modeling
 
+> **2027 Edition:** PHP 8.5–8.6 · ตรวจสอบ baseline 29 ธันวาคม 2026 · ตัวอย่างที่พึ่งบริการเสริมต้องติดตั้งและทดสอบแยก
+
 ## บทนำ
 
 MongoDB เป็น document database ที่เก็บข้อมูลในรูปแบบ BSON document แทน row และ table แบบ relational database จุดแข็งไม่ได้อยู่ที่คำว่า “ไม่ต้องมี schema” แต่คือความสามารถในการออกแบบ aggregate ที่ข้อมูลซึ่งถูกอ่านและเปลี่ยนแปลงร่วมกันสามารถอยู่ใน document เดียวได้
@@ -437,3 +439,12 @@ try {
 - MongoDB Data Modeling — https://www.mongodb.com/docs/manual/data-modeling/
 - MongoDB Indexes — https://www.mongodb.com/docs/manual/indexes/
 - MongoDB Transactions — https://www.mongodb.com/docs/manual/core/transactions/
+
+
+## Professional review 2027 — Document data
+
+ห้ามส่ง raw JSON เป็น MongoDB filter; whitelist field/operator และ validate BSON type; ทดสอบ replica set สำหรับ multi-document transaction
+
+**Lab / regression:** ทดสอบ input ที่มี operator key และ duplicate idempotency key
+
+**ต่อยอด:** [บท 29](./29-enterprise-capstone.md) · [Version policy](../docs/version-policy.md) · [PHP 8.6 migration](https://www.php.net/manual/en/migration86.php)

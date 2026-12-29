@@ -7,7 +7,6 @@ namespace App\IO;
 use Generator;
 use InvalidArgumentException;
 use RuntimeException;
-use SplFileObject;
 
 /**
  * อ่าน CSV แบบ streaming และ map แต่ละแถวด้วย header row
@@ -42,7 +41,7 @@ final readonly class CsvRecordReader
     }
 
     /**
-     * @return Generator<int, array<string, string|null>>
+     * @return Generator<int, array<int|string, string|null>>
      */
     public function records(string $path): Generator
     {
@@ -50,57 +49,53 @@ final readonly class CsvRecordReader
             throw new RuntimeException('CSV file is not readable.');
         }
 
-        $file = new SplFileObject($path, 'rb');
-        $file->setCsvControl(
-            $this->separator,
-            $this->enclosure,
-            $this->escape,
-        );
-
-        $header = $file->fgetcsv();
-
-        if (!is_array($header) || $header === [null]) {
-            throw new RuntimeException('CSV header row is missing.');
+        $file = fopen($path, 'rb');
+        if ($file === false) {
+            throw new RuntimeException('CSV file could not be opened.');
         }
 
-        $normalizedHeader = array_map(
-            static fn (mixed $value): string => trim((string) $value),
-            $header,
-        );
-
-        if (in_array('', $normalizedHeader, true)) {
-            throw new RuntimeException('CSV header contains an empty column.');
-        }
-
-        if (count(array_unique($normalizedHeader)) !== count($normalizedHeader)) {
-            throw new RuntimeException('CSV header contains duplicate columns.');
-        }
-
-        $lineNumber = 1;
-
-        while (!$file->eof()) {
-            $row = $file->fgetcsv();
-            $lineNumber++;
-
-            if (!is_array($row) || $row === [null]) {
-                continue;
+        try {
+            // PHP 8.6 deprecates SplFileObject CSV methods; use stream functions.
+            $header = fgetcsv($file, null, $this->separator, $this->enclosure, $this->escape);
+            if ($header === false || $header === [null]) {
+                throw new RuntimeException('CSV header row is missing.');
             }
 
-            if (count($row) !== count($normalizedHeader)) {
-                throw new RuntimeException(
-                    "CSV column count mismatch on line {$lineNumber}.",
-                );
+            $normalizedHeader = array_map(
+                static fn (mixed $value): string => trim((string) $value, " \n\r\t\v\0"),
+                $header,
+            );
+            if (in_array('', $normalizedHeader, true)) {
+                throw new RuntimeException('CSV header contains an empty column.');
+            }
+            if (count(array_unique($normalizedHeader)) !== count($normalizedHeader)) {
+                throw new RuntimeException('CSV header contains duplicate columns.');
             }
 
-            $record = array_combine($normalizedHeader, $row);
-
-            if ($record === false) {
-                throw new RuntimeException(
-                    "Unable to map CSV row on line {$lineNumber}.",
-                );
+            $lineNumber = 1;
+            while (true) {
+                $row = fgetcsv($file, null, $this->separator, $this->enclosure, $this->escape);
+                if ($row === false) {
+                    if (!feof($file)) {
+                        throw new RuntimeException('CSV read failed.');
+                    }
+                    break;
+                }
+                $lineNumber++;
+                if ($row === [null]) {
+                    continue;
+                }
+                if (count($row) !== count($normalizedHeader)) {
+                    throw new RuntimeException(
+                        "CSV column count mismatch on line {$lineNumber}.",
+                    );
+                }
+                // On PHP 8+, array_combine throws ValueError for unequal lengths,
+                // but the lengths have already been checked here.
+                yield $lineNumber => array_combine($normalizedHeader, $row);
             }
-
-            yield $lineNumber => $record;
+        } finally {
+            fclose($file);
         }
     }
 }

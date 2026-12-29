@@ -1,8 +1,10 @@
 # 05 — Authentication Security
 
+> **2027 Edition:** PHP 8.5–8.6 · ตรวจสอบ baseline 29 ธันวาคม 2026 · ตัวอย่างที่พึ่งบริการเสริมต้องติดตั้งและทดสอบแยก
+
 ## บทนำ
 
-บทนี้อธิบาย authentication flow ที่ปลอดภัยสำหรับ PHP 8.4–8.5 ตั้งแต่ password hashing, login verification, session hardening, CSRF protection และ rate limiting
+บทนี้อธิบาย authentication flow ที่ปลอดภัยสำหรับ PHP 8.5–8.6 ตั้งแต่ password hashing, login verification, session hardening, CSRF protection และ rate limiting
 
 ## เป้าหมายการเรียนรู้
 
@@ -214,7 +216,11 @@ function csrfToken(): string
 
 declare(strict_types=1);
 
-$submittedToken = (string) ($_POST['csrf_token'] ?? '');
+$submittedToken = $_POST['csrf_token'] ?? '';
+if (!is_string($submittedToken)) {
+    http_response_code(403);
+    exit;
+}
 $sessionToken = (string) ($_SESSION['csrf_token'] ?? '');
 
 if ($sessionToken === '' || !hash_equals($sessionToken, $submittedToken)) {
@@ -314,3 +320,12 @@ $_SESSION['last_activity'] = time();
 - https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
 - https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
 - https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
+
+
+## Professional review 2027 — Authentication
+
+เลือก Argon2id เมื่อ runtime รองรับและ benchmark cost; หากใช้ bcrypt ต้องจัดการขีดจำกัด 72 bytes ชัดเจน; ห้าม truncate password เงียบ ๆ; ตรวจ CSRF input เป็น string
+
+**Lab / regression:** ทดสอบ invalid password, session fixation, missing CSRF และ unauthorized role
+
+**ต่อยอด:** [บท 29](./29-enterprise-capstone.md) · [Version policy](../docs/version-policy.md) · [PHP 8.6 migration](https://www.php.net/manual/en/migration86.php)

@@ -1,5 +1,7 @@
 # 11 — Redis and Valkey: Cache, Session and Rate Limiting
 
+> **2027 Edition:** PHP 8.5–8.6 · ตรวจสอบ baseline 29 ธันวาคม 2026 · ตัวอย่างที่พึ่งบริการเสริมต้องติดตั้งและทดสอบแยก
+
 ## บทนำ
 
 Redis และ Valkey เป็น in-memory key-value data stores ที่มักใช้เป็น infrastructure component ร่วมกับฐานข้อมูลหลัก ไม่ใช่ตัวแทน relational database โดยอัตโนมัติ เหมาะกับ cache, session store, rate limiter, distributed coordination, short-lived data และ messaging patterns บางประเภท
@@ -392,3 +394,12 @@ Cache ที่ไม่มี TTL อาจโตไม่จำกัด ส�
 - Redis Rate Limiting — https://redis.io/docs/latest/develop/use-cases/rate-limiter/
 - Valkey Documentation — https://valkey.io/topics/
 - Predis — https://github.com/predis/predis
+
+
+## Professional review 2027 — Cache contracts
+
+กำหนด TTL jitter, bounded cardinality, atomic operations; cache ไม่ใช่ source of truth และอย่า retry งาน non-idempotent แบบอัตโนมัติ
+
+**Lab / regression:** จำลอง Redis unavailable และตรวจ fallback/fail closed ตาม security policy
+
+**ต่อยอด:** [บท 22](./22-duration-timeout-performance.md) · [Version policy](../docs/version-policy.md) · [PHP 8.6 migration](https://www.php.net/manual/en/migration86.php)

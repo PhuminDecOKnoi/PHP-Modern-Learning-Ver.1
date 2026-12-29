@@ -1,5 +1,7 @@
 # 02 — PHP 8.4 and PHP 8.5 Modern Features
 
+> **2027 Edition:** PHP 8.5–8.6 · ตรวจสอบ baseline 29 ธันวาคม 2026 · ตัวอย่างที่พึ่งบริการเสริมต้องติดตั้งและทดสอบแยก
+
 ## บทนำ
 
 บทนี้สรุปฟีเจอร์สำคัญของ PHP 8.4 และ PHP 8.5 ที่เหมาะกับการเรียนและการนำไปใช้จริง พร้อมแยกให้ชัดว่าโค้ดใดใช้ได้ตั้งแต่ PHP 8.4 และโค้ดใดต้องใช้ PHP 8.5
@@ -291,7 +293,7 @@ $email = normalizeEmail(' USER@EXAMPLE.COM ');
 
 declare(strict_types=1);
 
-$versions = ['8.4', '8.5'];
+$versions = ['8.5', '8.6'];
 
 $first = array_first($versions);
 $last = array_last($versions);
@@ -339,7 +341,7 @@ if (!extension_loaded('pdo_mysql')) {
 
 ## 13. Migration Checklist
 
-- [ ] รัน tests บน PHP 8.4 และ 8.5
+- [ ] รัน tests บน PHP 8.5 และ 8.6
 - [ ] ตรวจ deprecations ด้วย `E_ALL`
 - [ ] แก้ nullable parameters ให้ชัด
 - [ ] ตรวจ extensions และ library compatibility
@@ -365,3 +367,12 @@ PHP 8.4 เน้นการออกแบบ object และ property ที
 - https://www.php.net/releases/8.5/en.php
 - https://www.php.net/manual/en/migration84.php
 - https://www.php.net/manual/en/migration85.php
+
+
+## Professional review 2027 — Compatibility
+
+ฟีเจอร์ 8.4 ในบทนี้ยังใช้ได้ใน 8.5/8.6; syntax 8.6-only แยก directory; partial application ต่างจาก callable ...
+
+**Lab / regression:** เทียบ closure และ partial application พร้อมทดสอบ input เดียวกัน
+
+**ต่อยอด:** [บท 20](./20-modern-php-86-language-features.md) · [Version policy](../docs/version-policy.md) · [PHP 8.6 migration](https://www.php.net/manual/en/migration86.php)

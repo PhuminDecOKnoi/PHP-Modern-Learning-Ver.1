@@ -1,13 +1,15 @@
 # 06 — Testing with PHPUnit 13
 
+> **2027 Edition:** PHP 8.5–8.6 · ตรวจสอบ baseline 29 ธันวาคม 2026 · ตัวอย่างที่พึ่งบริการเสริมต้องติดตั้งและทดสอบแยก
+
 ## บทนำ
 
-บทนี้สอน automated testing ด้วย PHPUnit 13 สำหรับ PHP 8.4–8.5 โดยเน้น test ที่อ่านง่าย ตรวจพฤติกรรมสำคัญ และรันได้ทั้งในเครื่องและ GitHub Actions
+บทนี้สอน automated testing ด้วย PHPUnit 13 สำหรับ PHP 8.5–8.6 โดยเน้น test ที่อ่านง่าย ตรวจพฤติกรรมสำคัญ และรันได้ทั้งในเครื่องและ GitHub Actions
 
 ## Requirements
 
 ```text
-PHP 8.4 หรือ 8.5
+PHP 8.5 หรือ 8.6
 Composer 2
 PHPUnit 13.x
 ```
@@ -15,7 +17,7 @@ PHPUnit 13.x
 ติดตั้ง:
 
 ```bash
-composer require --dev phpunit/phpunit:^13.2
+composer require --dev phpunit/phpunit:^13.5
 ```
 
 ตรวจเวอร์ชัน:
@@ -286,7 +288,7 @@ Repository นี้ใช้ matrix:
 
 ```yaml
 matrix:
-  php: ['8.4', '8.5']
+  php: ['8.5', '8.6']
 ```
 
 CI ตรวจ:
@@ -305,7 +307,7 @@ CI ตรวจ:
 - [ ] ใช้ stub เมื่อไม่ตรวจ interaction
 - [ ] ใช้ mock เมื่อ interaction เป็น requirement
 - [ ] test ไม่พึ่งเวลา network หรือข้อมูลภายนอกโดยไม่ควบคุม
-- [ ] รันบน PHP 8.4 และ 8.5
+- [ ] รันบน PHP 8.5 และ 8.6
 
 ## แบบฝึกหัด
 
@@ -319,4 +321,13 @@ CI ตรวจ:
 
 - https://phpunit.de/documentation.html
 - https://phpunit.de/supported-versions.html
-- https://docs.phpunit.de/en/13.2/
+- https://docs.phpunit.de/en/13.5/
+
+
+## Professional review 2027 — Test gates
+
+เปิด fail-on-deprecation และ fail-on-warning; test failure ต้องส่ง exit code ไม่ใช่ echo แล้วจบ; static analysis ไม่แทน integration tests
+
+**Lab / regression:** เพิ่ม regression test ที่ fail ก่อนแก้แล้ว pass หลังแก้
+
+**ต่อยอด:** [บท 28](./28-static-analysis.md) · [Version policy](../docs/version-policy.md) · [PHP 8.6 migration](https://www.php.net/manual/en/migration86.php)

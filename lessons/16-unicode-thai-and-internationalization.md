@@ -1,5 +1,7 @@
 # 16 — Unicode, Thai Language and Internationalization
 
+> **2027 Edition:** PHP 8.5–8.6 · ตรวจสอบ baseline 29 ธันวาคม 2026 · ตัวอย่างที่พึ่งบริการเสริมต้องติดตั้งและทดสอบแยก
+
 ## บทนำ
 
 ระบบภาษาไทยต้องจัดการมากกว่าการตั้ง charset เป็น UTF-8 เพราะข้อความหนึ่งตัวที่ผู้ใช้มองเห็นอาจประกอบด้วย Unicode code points หลายตัว การนับความยาว การตัดข้อความ การค้นหา การเรียงลำดับ วันที่ สกุลเงิน และ timezone จึงต้องใช้ API ที่ถูกต้อง
@@ -344,3 +346,12 @@ Display name กับ login identifier ไม่ควรใช้ validation p
 - PHP Collator — https://www.php.net/manual/en/class.collator.php
 - ICU Documentation — https://unicode-org.github.io/icu/
 - Unicode Standard — https://www.unicode.org/standard/standard.html
+
+
+## Professional review 2027 — Unicode contracts
+
+normalize เฉพาะ domain text ที่กำหนด; ไม่ normalize password/token; ใช้ grapheme สำหรับ UI และ binary compare สำหรับ identity token
+
+**Lab / regression:** ทดสอบ สระ/วรรณยุกต์ไทย, emoji และ invalid UTF-8
+
+**ต่อยอด:** [บท 27](./27-migration-compatibility.md) · [Version policy](../docs/version-policy.md) · [PHP 8.6 migration](https://www.php.net/manual/en/migration86.php)

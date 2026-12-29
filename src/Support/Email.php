@@ -9,7 +9,7 @@ use InvalidArgumentException;
 /**
  * Value Object สำหรับเก็บอีเมลที่ผ่านการตรวจสอบแล้ว
  *
- * ตัวอย่างนี้ตั้งใจใช้ syntax ที่รันได้ทั้ง PHP 8.4 และ PHP 8.5
+ * ตัวอย่างนี้ตั้งใจใช้ syntax ที่รันได้ทั้ง PHP 8.5 และ PHP 8.6
  * เพื่อให้ GitHub Actions ตรวจ compatibility ได้จริง
  */
 final readonly class Email

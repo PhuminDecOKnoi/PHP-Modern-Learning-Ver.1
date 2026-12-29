@@ -1,5 +1,7 @@
 # 13 — CSV, JSON, XML and ZIP Processing
 
+> **2027 Edition:** PHP 8.5–8.6 · ตรวจสอบ baseline 29 ธันวาคม 2026 · ตัวอย่างที่พึ่งบริการเสริมต้องติดตั้งและทดสอบแยก
+
 ## บทนำ
 
 การแลกเปลี่ยนข้อมูลระหว่างระบบไม่ได้มีรูปแบบเดียว CSV เหมาะกับข้อมูลตาราง, JSON เหมาะกับ API และ object structure, XML เหมาะกับมาตรฐานเอกสาร/ระบบเดิม และ ZIP เหมาะกับการรวมหลายไฟล์หรือบีบอัดข้อมูล ผู้พัฒนาต้องเลือก parser, memory strategy, validation และ security controls ให้ตรงกับชนิดข้อมูล
@@ -30,39 +32,39 @@ CSV ไม่มีมาตรฐานเดียวที่ทุกระ�
 - Null/empty semantics
 - Date/number format
 
-### อ่านด้วย SplFileObject
+### อ่าน CSV ด้วย stream functions (PHP 8.5–8.6)
 
 ```php
-$file = new SplFileObject($path, 'rb');
-$file->setFlags(
-    SplFileObject::READ_CSV
-    | SplFileObject::SKIP_EMPTY
-    | SplFileObject::DROP_NEW_LINE,
-);
-$file->setCsvControl(',', '"', '');
-
-$header = $file->fgetcsv();
-
-if (!is_array($header)) {
-    throw new RuntimeException('CSV header is missing.');
+$file = fopen($path, 'rb');
+if ($file === false) {
+    throw new RuntimeException('CSV open failed.');
 }
 
-foreach ($file as $rowNumber => $row) {
-    if (!is_array($row) || $row === [null]) {
-        continue;
+try {
+    // ระบุ escape="" ชัดเจน ใช้ได้ทั้ง PHP 8.5 และ 8.6
+    $header = fgetcsv($file, null, ',', '"', '');
+    if ($header === false || $header === [null]) {
+        throw new RuntimeException('CSV header is missing.');
     }
-
-    if (count($row) !== count($header)) {
-        reportRowError($rowNumber + 1, 'Column count mismatch.');
-        continue;
+    $rowNumber = 1;
+    while (($row = fgetcsv($file, null, ',', '"', '')) !== false) {
+        $rowNumber++;
+        if ($row === [null]) { continue; }
+        if (count($row) !== count($header)) {
+            reportRowError($rowNumber, 'Column count mismatch.');
+            continue;
+        }
+        processRecord(array_combine($header, $row), $rowNumber);
     }
-
-    $record = array_combine($header, $row);
-    processRecord($record, $rowNumber + 1);
+    if (!feof($file)) {
+        throw new RuntimeException('CSV read failed.');
+    }
+} finally {
+    fclose($file);
 }
 ```
 
-> ใน PHP 8.4 การพึ่ง default escape parameter ของ CSV ถูก deprecate ควรกำหนด escape เป็น string ว่างอย่างชัดเจนเมื่อใช้รูปแบบมาตรฐาน
+ตั้งแต่ PHP 8.6 เมธอด CSV ของ SplFileObject ได้แก่ fgetcsv(), fputcsv(), setCsvControl(), getCsvControl() ถูก deprecate; ใช้ฟังก์ชัน fgetcsv()/fputcsv() บน resource แทน. SplFileObject ยังเหมาะกับ plain-text/NDJSON. PHP 8.4+ ต้องระบุ escape parameter ชัดเจน. ตรวจ header uniqueness, BOM, encoding, record-size limits และ domain validation ก่อนนำเข้า. ตัวอย่างจริงดู [CsvRecordReader](../src/IO/CsvRecordReader.php).
 
 ---
 
@@ -380,8 +382,18 @@ Input Acquisition
 
 ## References
 
-- SplFileObject CSV — https://www.php.net/manual/en/splfileobject.fgetcsv.php
+- Stream CSV — https://www.php.net/manual/en/function.fgetcsv.php
+- PHP 8.6 deprecations — https://www.php.net/manual/en/migration86.deprecated.php
 - PHP JSON — https://www.php.net/manual/en/book.json.php
 - PHP XMLReader — https://www.php.net/manual/en/book.xmlreader.php
 - PHP XMLWriter — https://www.php.net/manual/en/book.xmlwriter.php
 - PHP ZipArchive — https://www.php.net/manual/en/class.ziparchive.php
+
+
+## Professional review 2027 — Data parsing
+
+CSV header ที่เป็นตัวเลขอาจกลายเป็น integer key ใน PHP; reject หาก domain ต้องการชื่อ string; อย่าเปิด XML external entities หรือ extract ZIP ทั้งก้อนโดยไม่ตรวจ limits
+
+**Lab / regression:** ทดสอบ duplicate headers, invalid UTF-8, archive traversal และ CSV formula cells
+
+**ต่อยอด:** [บท 24](./24-stream-errors.md) · [Version policy](../docs/version-policy.md) · [PHP 8.6 migration](https://www.php.net/manual/en/migration86.php)

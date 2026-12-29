@@ -1,5 +1,7 @@
 # 03 — Secure PDO and MySQL
 
+> **2027 Edition:** PHP 8.5–8.6 · ตรวจสอบ baseline 29 ธันวาคม 2026 · ตัวอย่างที่พึ่งบริการเสริมต้องติดตั้งและทดสอบแยก
+
 ## บทนำ
 
 บทนี้สอนการเชื่อมต่อ PHP กับ MySQL ผ่าน PDO โดยเน้นความปลอดภัย การจัดการ configuration การใช้ prepared statements และ transactions
@@ -181,6 +183,9 @@ declare(strict_types=1);
 
 $allowedColumns = ['name', 'email', 'created_at'];
 $requestedColumn = $_GET['sort'] ?? 'created_at';
+if (!is_string($requestedColumn)) {
+    throw new InvalidArgumentException('Invalid sort column.');
+}
 $sortColumn = in_array($requestedColumn, $allowedColumns, true)
     ? $requestedColumn
     : 'created_at';
@@ -306,3 +311,12 @@ Repository แยก database access ออกจาก controller และ bus
 - https://www.php.net/manual/en/book.pdo.php
 - https://www.php.net/manual/en/ref.pdo-mysql.php
 - https://dev.mysql.com/doc/
+
+
+## Professional review 2027 — SQL boundaries
+
+กำหนด connection timeout ตาม driver; allowlist dynamic identifiers และบังคับ is_string ก่อน lookup; native prepares ไม่แทน authorization
+
+**Lab / regression:** ทดสอบ apostrophe, array input, duplicate key และ rollback
+
+**ต่อยอด:** [บท 29](./29-enterprise-capstone.md) · [Version policy](../docs/version-policy.md) · [PHP 8.6 migration](https://www.php.net/manual/en/migration86.php)
